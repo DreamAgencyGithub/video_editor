@@ -56,7 +56,9 @@ class VideoEditorController extends ChangeNotifier {
   })  : _video = VideoPlayerController.file(
           File(
             // https://github.com/flutter/flutter/issues/40429#issuecomment-549746165
-            Platform.isIOS ? Uri.encodeFull(file.path) : file.path,
+            // 04.02.2026. Nino - this breaks some files on iOS becuase spaces are encoded as % and AVFoundation can't load it
+            // Platform.isIOS ? Uri.encodeFull(file.path) : file.path,
+            file.path,
           ),
           viewType: viewType ?? (Platform.isIOS ? VideoViewType.platformView : VideoViewType.textureView),
         ),
